@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Naturalistic Illustration | SEALIFE STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Jost", sans-serif;
+    background: #ffffff;
+    color: #2b2b2b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TEXT STYLES */
+strong {
+    color: #233696;
+    font-weight: 600;
+}
+
+.species {
+    font-style: italic;
+    font-weight: 600;
+    color: #233696;
+}
+
+/* NAV */
+nav {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-social img {
+    width: 24px;
+    height: 24px;
+    transition: 0.3s;
+}
+
+.nav-social img:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    text-decoration: none;
+    color: #2b2b2b;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #233696;
+    color: #fff;
+}
+
+/* MAIN CONTENT WRAPPER */
+main {
+    flex: 1;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* PAGE */
+.page {
+    padding: 10px 0;
+    width: 100%;
+}
+
+/* INTRO TEXT */
+.intro {
+    max-width: 900px;
+    margin: 0 auto 40px;
+    text-align: center;
+    font-size: clamp(1rem, 2.2vh, 1.15rem);
+    line-height: 1.6;
+}
+
+.intro p {
+    text-align: justify;
+}
+
+/* FEED */
+.feed {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+}
+
+/* PROJECT */
+.project {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    justify-content: center;
+}
+
+.project:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+/* CAROUSEL */
+.carousel {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    aspect-ratio: 3 / 2;
+}
+
+.carousel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+}
+
+.carousel img.active {
+    display: block;
+}
+
+.carousel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #233696;
+    color: #ffffff;
+    border: none;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    z-index: 2;
+}
+
+.carousel .prev { left: 10px; }
+.carousel .next { right: 10px; }
+
+/* TEXT */
+.project-text {
+    flex: 1;
+    max-width: 520px;
+    font-size: clamp(0.95rem, 2vh, 1.05rem);
+    line-height: 1.6;
+    text-align: justify;
+}
+
+.project-text h3 {
+    font-size: clamp(1.2rem, 2.5vh, 1.45rem);
+    font-weight: 500;
+    margin-bottom: 15px;
+    color: #233696;
+    text-align: center;
+}
+
+/* FADE IN */
+.fade-in {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BACK TO TOP */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #233696;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: none;
+    z-index: 100;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#backToTop:hover {
+    background: #1a2873;
+    transform: translateY(-5px);
+}
+
+/* FOOTER */
+footer {
+    background: #233696;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1200px) {
+    .project {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 1000px) {
+    .project,
+    .project:nth-child(even) {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .project-text {
+        max-width: 100%;
+    }
+
+    .carousel {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    nav { padding: 10px; gap: 10px; }
+    nav ul { gap: 8px; }
+    nav a { font-size: 0.8rem; padding: 4px 8px; }
+    #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="portfolio.html">PORTFOLIO</a></li>
+    <li><a href="bio-experience.html">BIO&EXPERIENCE</a></li>
+    <li><a href="cv.html">RESEARCH</a></li>
+    <li><a href="services.html">SERVICES</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+    <li><a href="blog.html">BLOG</a></li>
+</ul>
+<div class="nav-social">
+    <a href="https://www.instagram.com/angela_con_ciencia/" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+    <a href="https://www.linkedin.com/in/%C3%A1ngela-rodr%C3%ADguez-ruiz-134a841b1/" target="_blank"><img src="linkedin.png" alt="LinkedIn"></a>
+</div>
+</nav>
+
+<main>
+<section class="page">
+
+    <!-- INTRO -->
+    <div class="intro fade-in">
+        <p>
+            These projects showcase my work in
+            <strong>naturalistic illustration, depicting elements of nature such as fauna, flora, and landscapes, with a high level of accuracy, detail, and artistic sensitivity</strong>.
+            Unlike scientific illustration, naturalistic illustration seeks to capture
+            beauty, essence, and the illustrator’s personal perspective, often situating
+            subjects within their ecological context. It is commonly used in popular
+            science books, field guides, and art.
+        </p>
+    </div>
+
+    <!-- PROJECT -->
+    <div class="feed">
+        <div class="project fade-in">
+
+            <div class="carousel">
+                <img src="Mockup_Open book 2.jpg" class="active">
+                <img src="Mockup_Open book 1.jpg">
+                <img src="NATUR 2.jpg">
+                <img src="NATUR 3.jpg">
+                <img src="NATUR 4.jpg">
+                <img src="NATUR 5.jpg">
+
+                <button class="prev">&#10094;</button>
+                <button class="next">&#10095;</button>
+            </div>
+
+            <div class="project-text">
+                <h3><strong>SALTMARSHES FROM CÁDIZ – June 2025</strong></h3>
+
+                <p>
+                    A representative example of naturalistic illustrations is this
+                    pair of illustrations created for
+                    <strong>Francisco Hortas, Associate Professor at the University of Cádiz</strong>
+                    and an expert in
+                    <strong>shorebird communities in salt pans of southwestern Spain</strong>,
+                    focusing on population dynamics and habitat use.
+                </p>
+                <br>
+                <p>
+                    One illustration depicts the typical avifauna and vegetation of a
+                    salt pan in the Bay of Cádiz, featuring bird species such as
+                    <span class="species">Larus michahellis</span>,
+                    <span class="species">Larus fuscus</span>,
+                    <span class="species">Tringa totanus</span>,
+                    <span class="species">Calidris alpina</span>,
+                    <span class="species">Calidris minuta</span>,
+                    <span class="species">Ciconia ciconia</span>, and
+                    <span class="species">Platalea leucorodia</span>,
+                    along with characteristic plant species including
+                    <span class="species">Limoniastrum monopetalum</span>,
+                    <span class="species">Sarcocornia fruticosa</span>, and
+                    <span class="species">Halimione portulacoides</span>.
+                </p>
+                <br>
+                <p>
+                    The second illustration shows two
+                    <strong><span class="species">Eurasian spoonbills (Platalea leucorodia)</span></strong>
+                    flying over La Barrosa beach–Cabo de Roche, an area identified as a
+                    new migration corridor during one of his research projects.
+                </p>
+                <br>
+                <p>
+                    In these illustrations, the proportions and essential characters
+                    of each species are represented holistically, reflecting the
+                    common traits of the population as a whole as well as their
+                    interaction with the surrounding environment. Aesthetic
+                    considerations play an important role, and compositions are
+                    developed following the Fibonacci distribution (the well-known
+                    rule of thirds), which helps guide the viewer’s eye naturally
+                    through the scene, creating visual balance, depth, and harmony.
+                </p>
+                <br>
+                <p>
+                    <strong>Once the initial sketch is completed, the artwork is transferred
+                    onto watercolor paper and brought to life using watercolors and
+                    colored pencils.</strong>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+</main>
+
+<button id="backToTop" title="Go up">&#9650;</button>
+
+<footer>
+Copyright 2026 © SEALIFE STUDIO, scientific illustration by Ángela Rodríguez-Ruiz. All rights reserved.
+</footer>
+
+<script>
+/* FADE IN */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+/* CAROUSEL */
+document.querySelectorAll(".carousel").forEach(carousel => {
+    const images = carousel.querySelectorAll("img");
+    let index = 0;
+
+    carousel.querySelector(".next").onclick = () => {
+        images[index].classList.remove("active");
+        index = (index + 1) % images.length;
+        images[index].classList.add("active");
+    };
+
+    carousel.querySelector(".prev").onclick = () => {
+        images[index].classList.remove("active");
+        index = (index - 1 + images.length) % images.length;
+        images[index].classList.add("active");
+    };
+});
+
+// Back to Top Logic
+const btt = document.getElementById("backToTop");
+window.onscroll = () => {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btt.style.display = "block";
+    } else {
+        btt.style.display = "none";
+    }
+};
+btt.onclick = () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+};
+</script>
+
+<script>
+/* FADE IN */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+/* CAROUSEL */
+document.querySelectorAll(".carousel").forEach(carousel => {
+    const images = carousel.querySelectorAll("img");
+    let index = 0;
+
+    carousel.querySelector(".next").onclick = () => {
+        images[index].classList.remove("active");
+        index = (index + 1) % images.length;
+        images[index].classList.add("active");
+    };
+
+    carousel.querySelector(".prev").onclick = () => {
+        images[index].classList.remove("active");
+        index = (index - 1 + images.length) % images.length;
+        images[index].classList.add("active");
+    };
+});
+</script>
+
+</body>
+</html>

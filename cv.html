@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CV & Research | SEALIFE STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Jost", sans-serif;
+    background: #ffffff;
+    color: #2b2b2b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HIGHLIGHT */
+strong {
+    color: #233696;
+    font-weight: 600;
+}
+
+/* NAV */
+nav {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-social img {
+    width: 24px;
+    height: 24px;
+    transition: 0.3s;
+}
+
+.nav-social img:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    text-decoration: none;
+    color: #2b2b2b;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #233696;
+    color: #fff;
+}
+
+/* MAIN CONTENT WRAPPER */
+main {
+    flex: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden; /* Prevent body scroll if possible */
+}
+
+/* PAGE */
+.page {
+    padding: 0;
+    width: 100%;
+}
+
+/* HEADER */
+.header {
+    margin-bottom: 15px;
+    text-align: left; /* Changed from center to left */
+    width: 100%;
+}
+
+.header-title {
+    font-size: clamp(1.2rem, 2.5vh, 1.5rem);
+    margin-bottom: 2px;
+}
+
+.header-sub {
+    font-size: 0.85rem;
+}
+
+/* CONTENT */
+.content {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+}
+
+/* PDF VIEWER */
+.pdf-viewer {
+    flex: 1.2;
+}
+
+.pdf-viewer embed {
+    width: 100%;
+    height: calc(100vh - 180px); /* Precise calculation to fit viewport */
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* TEXT */
+.text {
+    flex: 1;
+    font-size: clamp(0.85rem, 1.8vh, 1rem);
+    line-height: 1.5;
+    text-align: justify;
+}
+
+.text h3 {
+    font-size: clamp(1.2rem, 2.5vh, 1.5rem);
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* INSTITUTIONS */
+.institutions {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.institutions img {
+    width: 100%;
+    max-width: 350px;
+}
+
+/* FADE IN */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.1s ease, transform 1.1s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BACK TO TOP */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #233696;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: none;
+    z-index: 100;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#backToTop:hover {
+    background: #1a2873;
+    transform: translateY(-5px);
+}
+
+/* FOOTER */
+footer {
+    background: #233696;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .content {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pdf-viewer {
+        width: 100%;
+    }
+
+    .pdf-viewer embed {
+        height: 600px;
+    }
+
+    .institutions img {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    nav { padding: 10px; gap: 10px; }
+    nav ul { gap: 8px; }
+    nav a { font-size: 0.8rem; padding: 4px 8px; }
+    #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="portfolio.html">PORTFOLIO</a></li>
+    <li><a href="bio-experience.html">BIO&EXPERIENCE</a></li>
+    <li><a href="cv.html">RESEARCH</a></li>
+    <li><a href="services.html">SERVICES</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+    <li><a href="blog.html">BLOG</a></li>
+</ul>
+<div class="nav-social">
+    <a href="https://www.instagram.com/angela_con_ciencia/" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+    <a href="https://www.linkedin.com/in/%C3%A1ngela-rodr%C3%ADguez-ruiz-134a841b1/" target="_blank"><img src="linkedin.png" alt="LinkedIn"></a>
+</div>
+</nav>
+
+<main>
+<section class="page fade-in">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-title">
+            <strong>DOWNLOAD CV</strong>
+        </div>
+        <div class="header-sub">
+            Last updated: February 2026
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <!-- PDF -->
+        <div class="pdf-viewer">
+            <embed src="CV.pdf" type="application/pdf">
+        </div>
+
+        <!-- TEXT -->
+        <div class="text">
+            <h3><strong>CV RESUME</strong></h3>
+
+            <p>
+                I am a <strong>biologist</strong> with a Master’s degree in
+                <strong>Marine Ecology</strong> and experience as a
+                <strong>research technician</strong> at universities and CSIC
+                research centers. I am currently pursuing a
+                <strong>PhD at the Andalusian Institute of Marine Sciences (ICMAN–CSIC)</strong>,
+                where my research focuses on the effects of global change on
+                early life stages of invasive decapod crustaceans.
+            </p>
+            <br>
+            <p>
+                My academic background includes the publication of
+                <strong>four peer-reviewed articles in high-impact journals</strong>
+                (two as first author in Q1 journals and two as second author),
+                participation in
+                <strong>seven international and five national scientific conferences</strong>,
+                and the completion of an
+                <strong>international research stay at the University of Split (Croatia)</strong>.
+            </p>
+            <br>
+            <p>
+                I have also accumulated
+                <strong>120 hours of teaching activity at the University of Cádiz</strong>
+                and completed specialized
+                <strong>training in natural and marine sciences</strong>. In parallel,
+                I have been actively involved in a wide range of
+                <strong>science communication initiatives</strong>, reflecting my
+                strong commitment to bridging the gap between scientific research
+                and society.
+            </p>
+            <br>
+            <p>
+                <strong>Disciplines</strong>: Zoology · Ecology · Biodiversity ·
+                Global change · Bioinvasions · Zooplankton.
+            </p>
+
+            <div class="institutions">
+                <img src="INSTIT.jpg" alt="Institutions">
+            </div>
+        </div>
+
+    </div>
+
+</section>
+</main>
+
+<button id="backToTop" title="Go up">&#9650;</button>
+
+<footer>
+Copyright 2026 © SEALIFE STUDIO, scientific illustration by Ángela Rodríguez-Ruiz. All rights reserved.
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+// Back to Top Logic
+const btt = document.getElementById("backToTop");
+window.onscroll = () => {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btt.style.display = "block";
+    } else {
+        btt.style.display = "none";
+    }
+};
+btt.onclick = () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+};
+</script>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

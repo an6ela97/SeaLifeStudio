@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SEALIFE STUDIO | Scientific Illustration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Jost", sans-serif;
+    background: #ffffff;
+    color: #2b2b2b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+strong {
+    color: #233696;
+    font-weight: 600;
+}
+
+/* NAV */
+nav {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-social img {
+    width: 24px;
+    height: 24px;
+    transition: 0.3s;
+}
+
+.nav-social img:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    text-decoration: none;
+    color: #2b2b2b;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #233696;
+    color: #fff;
+}
+
+/* MAIN CONTENT WRAPPER */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.hero img {
+    width: 100%;
+    max-width: 800px;
+    max-height: 25vh;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+}
+
+.hero img.visible {
+    opacity: 1;
+}
+
+.hero-text {
+    max-width: 800px;
+    margin: 10px auto 0;
+    font-size: clamp(1.1rem, 2.5vh, 1.5rem);
+    line-height: 1.3;
+    text-align: justify;
+}
+
+/* FADE IN */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 1.1s;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* SCIENTIST */
+.scientist {
+    text-align: center;
+    padding: 15px 0;
+    width: 100%;
+}
+
+.scientist h2 {
+    font-size: clamp(1.4rem, 3.5vh, 2rem);
+    color: #233696;
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.scientist img {
+    width: clamp(120px, 18vh, 220px);
+    height: clamp(120px, 18vh, 220px);
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+.scientist p {
+    max-width: 700px;
+    margin: auto;
+    font-size: clamp(0.85rem, 2vh, 1.05rem);
+    line-height: 1.4;
+    text-align: justify;
+}
+
+/* BACK TO TOP */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #233696;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: none;
+    z-index: 100;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#backToTop:hover {
+    background: #1a2873;
+    transform: translateY(-5px);
+}
+
+/* FOOTER */
+footer {
+    background: #233696;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    nav { padding: 10px; gap: 10px; }
+    nav ul { gap: 8px; }
+    nav a { font-size: 0.8rem; padding: 4px 8px; }
+    main { justify-content: flex-start; }
+    #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="portfolio.html">PORTFOLIO</a></li>
+    <li><a href="bio-experience.html">BIO&EXPERIENCE</a></li>
+    <li><a href="cv.html">RESEARCH</a></li>
+    <li><a href="services.html">SERVICES</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+    <li><a href="blog.html">BLOG</a></li>
+</ul>
+<div class="nav-social">
+    <a href="https://www.instagram.com/angela_con_ciencia/" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+    <a href="https://www.linkedin.com/in/%C3%A1ngela-rodr%C3%ADguez-ruiz-134a841b1/" target="_blank"><img src="linkedin.png" alt="LinkedIn"></a>
+</div>
+</nav>
+
+<main>
+    <section class="hero">
+        <img src="TITLE.png" id="titleImage" alt="Sealife Studio">
+
+        <div class="hero-text fade-in">
+            A studio dedicated to turning
+            <strong>science into visual stories</strong>,
+            making nature easier to understand for everyone.
+        </div>
+    </section>
+
+    <section class="scientist fade-in">
+        <h2>Meet the scientist</h2>
+        <img src="Pic 4.jpg" alt="Ángela Rodríguez-Ruiz">
+        <p>
+            Ángela is a marine biologist and scientific illustrator, holding a
+            <strong>PhD in Marine Management and Conservation</strong>.
+            Moved by the beauty of the marine world and a scientific vocation
+            to protect it, she turned to art as a powerful language to share
+            that passion with society.
+            <br><br>
+            <strong>For more than five years, she has linked research and illustration</strong>,
+            translating complex scientific concepts into more accesible
+            visual narratives.
+        </p>
+    </section>
+</main>
+
+<button id="backToTop" title="Go up">&#9650;</button>
+
+<footer>
+Copyright 2026 © SEALIFE STUDIO, scientific illustration by Ángela Rodríguez-Ruiz. All rights reserved.
+</footer>
+
+<script>
+window.addEventListener("load", () =>
+    document.getElementById("titleImage").classList.add("visible")
+);
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => e.isIntersecting && e.target.classList.add("visible"));
+},{ threshold: 0.3 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+// Back to Top Logic
+const btt = document.getElementById("backToTop");
+window.onscroll = () => {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btt.style.display = "block";
+    } else {
+        btt.style.display = "none";
+    }
+};
+btt.onclick = () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+};
+</script>
+
+</body>
+</html>

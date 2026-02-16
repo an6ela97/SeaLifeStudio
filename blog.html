@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blog | SEALIFE STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Jost", sans-serif;
+    background: #ffffff;
+    color: #2b2b2b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HIGHLIGHT */
+.highlight {
+    color: #233696;
+    font-weight: 600;
+}
+
+/* NAV */
+nav {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-social img {
+    width: 24px;
+    height: 24px;
+    transition: 0.3s;
+}
+
+.nav-social img:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    text-decoration: none;
+    color: #2b2b2b;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #233696;
+    color: #fff;
+}
+
+/* MAIN CONTENT WRAPPER */
+main {
+    flex: 1;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* PAGE */
+.page {
+    padding: 10px 0;
+    width: 100%;
+}
+
+/* BLOG ENTRY */
+.blog-entry {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+}
+
+/* TEXT */
+.blog-text {
+    flex: 1;
+    text-align: justify;
+}
+
+.blog-text h1 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.blog-text p {
+    font-size: clamp(0.95rem, 2vh, 1.05rem);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* CAROUSEL */
+.carousel {
+    flex: 1;
+    position: relative;
+    max-width: 520px;
+    width: 100%;
+    aspect-ratio: 1 / 1.4; /* Adjusted for posters */
+}
+
+.carousel img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+    display: none;
+}
+
+.carousel img.active {
+    display: block;
+}
+
+.carousel button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #233696;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    border-radius: 4px;
+    z-index: 2;
+}
+
+.carousel .prev { left: 10px; }
+.carousel .next { right: 10px; }
+
+/* FADE IN */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BACK TO TOP */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #233696;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: none;
+    z-index: 100;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#backToTop:hover {
+    background: #1a2873;
+    transform: translateY(-5px);
+}
+
+/* FOOTER */
+footer {
+    background: #233696;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1000px) {
+    .blog-entry {
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+    }
+    .carousel {
+        max-width: 100%;
+        aspect-ratio: auto;
+    }
+    .carousel img {
+        height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    nav { padding: 10px; gap: 10px; }
+    nav ul { gap: 8px; }
+    nav a { font-size: 0.8rem; padding: 4px 8px; }
+    main { justify-content: flex-start; }
+    #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="portfolio.html">PORTFOLIO</a></li>
+    <li><a href="bio-experience.html">BIO&EXPERIENCE</a></li>
+    <li><a href="cv.html">RESEARCH</a></li>
+    <li><a href="services.html">SERVICES</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+    <li><a href="blog.html">BLOG</a></li>
+</ul>
+<div class="nav-social">
+    <a href="https://www.instagram.com/angela_con_ciencia/" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+    <a href="https://www.linkedin.com/in/%C3%A1ngela-rodr%C3%ADguez-ruiz-134a841b1/" target="_blank"><img src="linkedin.png" alt="LinkedIn"></a>
+</div>
+</nav>
+
+<main>
+<section class="page">
+
+<div class="blog-entry fade-in">
+
+    <!-- TEXT -->
+    <div class="blog-text">
+
+        <h1>Collages - February 2026</h1>
+
+        <p>
+        Collage, a <span class="highlight">“language of fragments”</span>, was born as in the early 20th century with movements such as Cubism and Dadaism. It began as a way of breaking reality apart and reassembling it into new meanings, and artists used everyday materials (newspapers, photographs, textures) to question how we see and understand the world.
+        </p>
+
+        <p>
+        Over time, collage has evolved. It has moved beyond avant-garde experimentation to become a powerful visual tool in design, communication, and activism. Its essence, however, remains the same: connecting elements that do not initially seem related, creating dialogue through composition.
+        </p>
+
+        <p>
+        <span class="highlight">“In my recent conservation and biodiversity posters, collage becomes a meeting point between art and science”.</span> Scientific concepts, species, ecological messages, and symbolic elements coexist within the same visual space, inviting the viewer to explore connections between them. <span class="highlight">“Much like ecosystems themselves”,</span> these compositions are built from interdependent parts that only fully make sense when seen as a whole.
+        </p>
+
+        <p>
+        For me, this process mirrors scientific thinking. Research is also built from fragments (data, observations, patterns) that gradually reveal a broader understanding. Through collage, I translate that process into a visual language. It allows me to communicate environmental messages in a way that is layered, accessible, and emotionally resonant, without losing scientific rigor.
+        </p>
+
+    </div>
+
+    <!-- CAROUSEL -->
+    <div class="carousel">
+        <img src="POSTER 1.jpg" class="active" alt="Poster 1">
+        <img src="POSTER 2.jpg" alt="Poster 2">
+        <img src="POSTER 3.jpg" alt="Poster 3">
+
+        <button class="prev">&#10094;</button>
+        <button class="next">&#10095;</button>
+    </div>
+
+</div>
+
+</section>
+</main>
+
+<button id="backToTop" title="Go up">&#9650;</button>
+
+<footer>
+Copyright 2026 © SEALIFE STUDIO, scientific illustration by Ángela Rodríguez-Ruiz. All rights reserved.
+</footer>
+
+<script>
+/* FADE IN */
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("visible");
+        }
+    });
+},{threshold:0.2});
+
+document.querySelectorAll(".fade-in").forEach(el=>observer.observe(el));
+
+/* CAROUSEL */
+const carousel = document.querySelector(".carousel");
+if(carousel) {
+    const images = carousel.querySelectorAll("img");
+    let index = 0;
+
+    carousel.querySelector(".next").onclick = ()=>{
+        images[index].classList.remove("active");
+        index = (index + 1) % images.length;
+        images[index].classList.add("active");
+    };
+
+    carousel.querySelector(".prev").onclick = ()=>{
+        images[index].classList.remove("active");
+        index = (index - 1 + images.length) % images.length;
+        images[index].classList.add("active");
+    };
+}
+
+// Back to Top Logic
+const btt = document.getElementById("backToTop");
+window.onscroll = () => {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btt.style.display = "block";
+    } else {
+        btt.style.display = "none";
+    }
+};
+btt.onclick = () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+};
+</script>
+
+</body>
+</html>
+

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Contact | SEALIFE STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: "Jost", sans-serif;
+    background: #ffffff;
+    color: #2b2b2b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HIGHLIGHT */
+strong {
+    color: #233696;
+    font-weight: 600;
+}
+
+/* NAV */
+nav {
+    padding: 15px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-social {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+.nav-social img {
+    width: 24px;
+    height: 24px;
+    transition: 0.3s;
+}
+
+.nav-social img:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    text-decoration: none;
+    color: #2b2b2b;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    padding: 6px 12px;
+    border-radius: 20px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    background: #233696;
+    color: #fff;
+}
+
+/* MAIN CONTENT WRAPPER */
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* PAGE */
+.page {
+    width: 100%;
+}
+
+/* CONTACT BLOCK */
+.contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 60px;
+}
+
+/* TEXT */
+.contact-text {
+    max-width: 520px;
+    text-align: justify;
+}
+
+.contact-text h1 {
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.contact-text h2 {
+    font-size: clamp(1.1rem, 3vw, 1.4rem);
+    font-weight: 500;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.contact-text p {
+    font-size: clamp(0.95rem, 2vh, 1.05rem);
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+/* EMAIL */
+.email {
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* SOCIAL ICONS */
+.social {
+    display: flex;
+    gap: 20px;
+}
+
+.social a img {
+    width: clamp(40px, 8vw, 48px);
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.social a:hover img {
+    transform: scale(1.1);
+}
+
+/* FADE IN */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1.2s ease, transform 1.2s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* BACK TO TOP */
+#backToTop {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #233696;
+    color: white;
+    border: none;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 20px;
+    display: none;
+    z-index: 100;
+    transition: 0.3s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+#backToTop:hover {
+    background: #1a2873;
+    transform: translateY(-5px);
+}
+
+/* FOOTER */
+footer {
+    background: #233696;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .contact {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .social {
+        justify-content: center;
+    }
+}
+
+@media (max-width: 600px) {
+    nav { padding: 10px; gap: 10px; }
+    nav ul { gap: 8px; }
+    nav a { font-size: 0.8rem; padding: 4px 8px; }
+    main { justify-content: flex-start; padding-top: 40px; }
+    #backToTop { bottom: 20px; right: 20px; width: 40px; height: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<ul>
+    <li><a href="index.html">HOME</a></li>
+    <li><a href="portfolio.html">PORTFOLIO</a></li>
+    <li><a href="bio-experience.html">BIO&EXPERIENCE</a></li>
+    <li><a href="cv.html">RESEARCH</a></li>
+    <li><a href="services.html">SERVICES</a></li>
+    <li><a href="contact.html">CONTACT</a></li>
+    <li><a href="blog.html">BLOG</a></li>
+</ul>
+<div class="nav-social">
+    <a href="https://www.instagram.com/angela_con_ciencia/" target="_blank"><img src="instagram.png" alt="Instagram"></a>
+    <a href="https://www.linkedin.com/in/%C3%A1ngela-rodr%C3%ADguez-ruiz-134a841b1/" target="_blank"><img src="linkedin.png" alt="LinkedIn"></a>
+</div>
+</nav>
+
+<main>
+<section class="page">
+    <div class="contact fade-in">
+
+        <!-- TEXT -->
+        <div class="contact-text">
+            <h1><strong>Let's talk!</strong></h1>
+
+            <h2>Do you have a science communication idea you’d like to bring to life?</h2>
+
+            <p>
+                If your project focuses on nature, conservation, science, or biology,
+                I can help translate complex ideas into visual stories that inform,
+                inspire, and connect with your audience.
+            </p>
+
+            <div class="email">
+                📧 angela.rodriguez.ruiz.97@gmail.com
+            </div>
+        </div>
+
+        <!-- SOCIAL LINKS -->
+        <div class="social">
+            <a href="https://www.instagram.com/angela_con_ciencia/" target="_blank">
+                <img src="instagram.png" alt="Instagram">
+            </a>
+
+            <a href="https://www.linkedin.com/in/%C3%A1ngela-rodr%C3%ADguez-ruiz-134a841b1/" target="_blank">
+                <img src="linkedin.png" alt="LinkedIn">
+            </a>
+
+            <a href="https://www.researchgate.net/profile/Angela-Rodriguez-Ruiz?ev=hdr_xprf" target="_blank">
+                <img src="RGlogo.png" alt="ResearchGate">
+            </a>
+
+            <a href="https://orcid.org/my-orcid?justRegistered=&orcid=0000-0003-4924-130X" target="_blank">
+                <img src="ORCIDLOGO.webp" alt="ORCID">
+            </a>
+        </div>
+
+    </div>
+</section>
+</main>
+
+<button id="backToTop" title="Go up">&#9650;</button>
+
+<footer>
+Copyright 2026 © SEALIFE STUDIO, scientific illustration by Ángela Rodríguez-Ruiz. All rights reserved.
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+
+// Back to Top Logic
+const btt = document.getElementById("backToTop");
+window.onscroll = () => {
+    if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+        btt.style.display = "block";
+    } else {
+        btt.style.display = "none";
+    }
+};
+btt.onclick = () => {
+    window.scrollTo({top: 0, behavior: 'smooth'});
+};
+</script>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+        }
+    });
+}, { threshold: 0.2 });
+
+document.querySelectorAll(".fade-in").forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
